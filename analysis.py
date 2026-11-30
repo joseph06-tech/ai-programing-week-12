@@ -19,6 +19,10 @@ def 정제(df):
     df_clean = df_clean[df_clean["점수"].between(0, 100)]
     print(f"점수 범위 정리 후: {len(df_clean)}행")
 
+    # 완전히 같은 행을 제거한다.
+    df_clean = df_clean.drop_duplicates()
+    print(f"중복 행 제거 후: {len(df_clean)}행")
+
     return df_clean
 
 
